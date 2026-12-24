@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Landing page Proton oleh [Nama Anda] — semak model semasa, model legasi, trade-in dan test drive terus melalui WhatsApp."
+      content="Landing page Proton oleh [Nama Anda] — semak current lineup, trade-in dan test drive terus melalui WhatsApp."
     />
     <title>PROTON / [Nama Anda] — Find Your Drive</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -14,6 +14,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -100,16 +101,16 @@
             <p class="eyebrow"><span>01</span> / SHOWROOM</p>
             <h2>One range.<br /><em>Every kind of life.</em></h2>
           </div>
-          <p class="section-intro">Browse model semasa dan model legasi Proton. Klik mana-mana model untuk tengok highlight dan terus tanya aku.</p>
+          <p class="section-intro">Browse current lineup Proton. Klik mana-mana model untuk tengok highlight dan terus tanya aku.</p>
         </div>
 
         <div class="filter-row reveal" role="group" aria-label="Tapis model Proton">
-          <button class="filter-chip is-active" type="button" data-filter="all">Semua model <span>13</span></button>
+          <button class="filter-chip is-active" type="button" data-filter="all">Semua model <span>8</span></button>
           <button class="filter-chip" type="button" data-filter="current">Semasa <span>8</span></button>
-          <button class="filter-chip" type="button" data-filter="suv">SUV <span>6</span></button>
-          <button class="filter-chip" type="button" data-filter="sedan">Sedan <span>3</span></button>
-          <button class="filter-chip" type="button" data-filter="city">City / Hatch <span>3</span></button>
-          <button class="filter-chip" type="button" data-filter="legacy">Legasi <span>5</span></button>
+          <button class="filter-chip" type="button" data-filter="suv">SUV <span>5</span></button>
+          <button class="filter-chip" type="button" data-filter="sedan">Sedan <span>1</span></button>
+          <button class="filter-chip" type="button" data-filter="city">City / Hatch <span>1</span></button>
+          <button class="filter-chip" type="button" data-filter="ev">Electric <span>1</span></button>
         </div>
 
         <div class="model-grid" data-model-grid></div>
@@ -128,9 +129,26 @@
         <div class="studio-layout reveal">
           <div class="studio-stage">
             <div class="studio-stage-head"><span><i></i> LIVE CONCEPT VIEW</span><span data-studio-angle>ANGLE 045°</span></div>
+            <model-viewer
+              id="car3d-model"
+              class="car3d-model"
+              src="Videos%20Assets/geely_coolray_2024_web.glb"
+              alt="Geely Coolray 2024 3D model"
+              camera-controls
+              auto-rotate
+              autoplay
+              animation-name="Doors_Tailgate_Sunroof_Open_Hold2_Close_Hold2"
+              camera-orbit="45deg 70deg auto"
+              field-of-view="32deg"
+              shadow-intensity="1.15"
+              exposure="1"
+              environment-image="neutral"
+              interaction-prompt="none"
+              loading="eager"
+            ></model-viewer>
             <canvas id="car3d-canvas" aria-label="3D concept viewer Proton"></canvas>
             <div class="studio-hint"><span>↔</span> Drag untuk rotate <span>⌕</span> Scroll untuk zoom</div>
-            <div class="studio-stage-foot"><span>PROTON / CONCEPT VISUAL</span><span data-studio-view-label>EXTERIOR</span></div>
+            <div class="studio-stage-foot"><span data-studio-stage-label>PROTON / CONCEPT VISUAL</span><span data-studio-view-label>EXTERIOR</span></div>
           </div>
           <aside class="studio-controls" aria-label="Kawalan 3D showroom">
             <div class="control-block">
@@ -145,7 +163,7 @@
               </div>
             </div>
             <div class="studio-model-name"><p class="eyebrow"><span data-studio-kind>PROTON CURRENT</span> / 3D CONCEPT</p><h3 data-studio-title>Proton X50</h3><p data-studio-description>Smart, sporty SUV untuk city drive.</p></div>
-            <div class="studio-note"><span class="studio-note-icon">✦</span><p>Ini ialah visual konsep procedural percuma, bukan fail 3D rasmi Proton. Sesuai sebagai pengalaman awal sebelum diganti dengan aset berlesen.</p></div>
+            <div class="studio-note"><span class="studio-note-icon">✦</span><p data-studio-note>Ini ialah visual konsep procedural percuma, bukan fail 3D rasmi Proton. Sesuai sebagai pengalaman awal sebelum diganti dengan aset berlesen.</p></div>
             <a class="text-link link-light js-whatsapp" href="#whatsapp" data-studio-whatsapp>Tanya harga & variant <span>↗</span></a>
           </aside>
         </div>

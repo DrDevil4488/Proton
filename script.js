@@ -83,56 +83,6 @@ const models = [
     highlights: ["Plug-in hybrid", "Electric assist", "Family SUV"],
     color: "#a17355",
   },
-  {
-    name: "Persona",
-    kind: "legacy",
-    segment: "sedan",
-    label: "Legacy model",
-    descriptor: "Sedan keluarga yang practical.",
-    description: "Antara model Proton yang pernah jadi pilihan ramai — selesa, versatile dan masih dekat dengan hati ramai pemilik.",
-    highlights: ["Family sedan", "Practical", "Comfort drive"],
-    color: "#8a6f57",
-  },
-  {
-    name: "Iriz",
-    kind: "legacy",
-    segment: "city",
-    label: "Legacy model",
-    descriptor: "Compact hatch dengan karakter.",
-    description: "Hatchback kecil yang lincah dan mudah dibawa dalam bandar, dengan karakter yang buat ia susah dilupakan.",
-    highlights: ["Hatchback", "City agile", "Compact"],
-    color: "#568e75",
-  },
-  {
-    name: "Exora",
-    kind: "legacy",
-    segment: "7-seater",
-    label: "Legacy model",
-    descriptor: "MPV family favourite.",
-    description: "MPV yang pernah menjadi pilihan keluarga Malaysia untuk ruang kabin yang luas dan perjalanan bersama yang lebih selesa.",
-    highlights: ["7-seater", "MPV", "Family space"],
-    color: "#697d85",
-  },
-  {
-    name: "Preve",
-    kind: "legacy",
-    segment: "sedan",
-    label: "Legacy model",
-    descriptor: "Sedan Proton dengan presence.",
-    description: "Sedan legasi dengan badan yang solid dan karakter pemanduan yang masih ada peminatnya sampai hari ini.",
-    highlights: ["Full-size sedan", "Solid stance", "Legacy"],
-    color: "#73577f",
-  },
-  {
-    name: "Suprima S",
-    kind: "legacy",
-    segment: "city",
-    label: "Legacy model",
-    descriptor: "Sportback dengan practical edge.",
-    description: "Model sportback legasi yang gabungkan styling lebih sporty dengan kegunaan harian yang fleksibel.",
-    highlights: ["Sportback", "Practical", "Distinctive"],
-    color: "#926b55",
-  },
 ];
 
 const qs = (selector, scope = document) => scope.querySelector(selector);
@@ -155,7 +105,7 @@ function renderModels(filter = "all") {
   const emptyState = qs("[data-empty-state]");
   const visibleModels = models.filter((model) => {
     if (filter === "all") return true;
-    if (filter === "current" || filter === "legacy") return model.kind === filter;
+    if (filter === "current") return model.kind === filter;
     return model.segment === filter;
   });
 
@@ -282,6 +232,17 @@ function init3DConceptViewer() {
   const currentModels = models.filter((model) => model.kind === "current");
   const select = qs("[data-3d-model-select]");
   const stage = qs(".studio-stage");
+  const viewer = qs("#car3d-model");
+  const stageLabel = qs("[data-studio-stage-label]");
+  const studioNote = qs("[data-studio-note]");
+  const realAsset = {
+    id: "geely-coolray-2024",
+    name: "Geely Coolray 2024",
+    label: "3D asset ready",
+    descriptor: "Real GLB asset dengan exterior, interior dan openable parts.",
+    assetUrl: "Videos%20Assets/geely_coolray_2024_web.glb",
+  };
+  let viewerReady = false;
   const state = {
     model: currentModels[0],
     view: "exterior",
@@ -295,7 +256,24 @@ function init3DConceptViewer() {
     height: 0,
   };
 
-  select.innerHTML = currentModels.map((model) => `<option value="${model.name}">Proton ${model.name}</option>`).join("");
+  select.innerHTML = [
+    ...currentModels.map((model) => `<option value="${model.name}">Proton ${model.name}</option>`),
+    `<option value="${realAsset.id}">${realAsset.name} · 3D asset</option>`,
+  ].join("");
+
+  viewer?.addEventListener("load", () => {
+    viewerReady = true;
+    if (state.model.assetUrl) {
+      stage.classList.add("is-real-model");
+      viewer.classList.add("is-active");
+    }
+  });
+  viewer?.addEventListener("error", () => {
+    viewerReady = false;
+    stage.classList.remove("is-real-model");
+    viewer.classList.remove("is-active");
+    if (state.model.assetUrl && studioNote) studioNote.textContent = "Asset GLB belum dapat dimuat. Visual procedural digunakan sebagai fallback.";
+  });
 
   const palettes = {
     "X50": { length: 3.15, width: 1.28, height: 1.08, roof: 1.45, color: "#3a9a9b", body: "suv" },
@@ -525,18 +503,27 @@ function init3DConceptViewer() {
   }
 
   function updateModel(name) {
-    state.model = currentModels.find((model) => model.name === name) || currentModels[0];
+    const isRealAsset = name === realAsset.id;
+    state.model = isRealAsset ? realAsset : currentModels.find((model) => model.name === name) || currentModels[0];
     const profile = palettes[state.model.name] || palettes.X50;
-    qs("[data-studio-title]").textContent = `Proton ${state.model.name}`;
+    const title = isRealAsset ? state.model.name : `Proton ${state.model.name}`;
+    qs("[data-studio-title]").textContent = title;
     qs("[data-studio-description]").textContent = state.model.descriptor;
     qs("[data-studio-kind]").textContent = state.model.label.toUpperCase();
     qs("[data-studio-whatsapp]").dataset.model = state.model.name;
     qs("[data-studio-whatsapp]").href = buildWhatsappUrl(state.model.name);
-    qs("[data-studio-stage-label]")?.style.setProperty("--model-color", profile.color);
+    stage.classList.toggle("is-real-model", isRealAsset && viewerReady);
+    viewer?.classList.toggle("is-active", isRealAsset && viewerReady);
+    qsa("[data-3d-view]").forEach((button) => { button.disabled = isRealAsset; });
+    if (stageLabel) stageLabel.textContent = isRealAsset ? "GEELY / GLB ASSET" : "PROTON / CONCEPT VISUAL";
+    if (studioNote) studioNote.textContent = isRealAsset
+      ? "Asset GLB sebenar dengan materials dan animasi openable parts. Drag untuk rotate dan scroll untuk zoom."
+      : "Ini ialah visual konsep procedural percuma, bukan fail 3D rasmi Proton. Sesuai sebagai pengalaman awal sebelum diganti dengan aset berlesen.";
     draw();
   }
 
   function updateView(view) {
+    if (state.model.assetUrl) return;
     state.view = view;
     qsa("[data-3d-view]").forEach((button) => button.classList.toggle("is-active", button.getAttribute("data-3d-view") === view));
     qs("[data-studio-view-label]").textContent = view.toUpperCase();
