@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Landing page Proton oleh [Nama Anda] — semak model semasa, model legasi, trade-in dan test drive terus melalui WhatsApp."
+    />
+    <title>PROTON / [Nama Anda] — Find Your Drive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page-noise" aria-hidden="true"></div>
+
+    <header class="site-header" data-header>
+      <a class="brand" href="#top" aria-label="PROTON [Nama Anda] home">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span class="brand-copy">
+          <strong>PROTON</strong>
+          <small>/ [NAMA ANDA]</small>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Navigasi utama">
+        <a href="#showroom">Showroom</a>
+        <a href="#3d-showroom">3D Studio</a>
+        <a href="#why-us">Kenapa kami</a>
+        <a href="#process">Cara beli</a>
+      </nav>
+
+      <a class="button button-small button-outline nav-cta js-whatsapp" href="#whatsapp">
+        WhatsApp saya <span aria-hidden="true">↗</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Buka menu" aria-expanded="false" data-menu-toggle>
+        <span></span><span></span>
+      </button>
+    </header>
+
+    <main id="top">
+      <section class="hero section-shell">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span class="eyebrow-dot"></span> Proton Sales Advisor / Malaysia</p>
+          <h1>Drive<br /><em>your next</em><br />chapter.</h1>
+          <p class="hero-lede">
+            Cari Proton yang betul untuk hidup kau — dari city car yang compact sampai SUV untuk satu keluarga.
+            Aku bantu kau pilih, kira dan settle dengan lebih senang.
+          </p>
+          <div class="hero-actions">
+            <a class="button button-primary js-whatsapp" href="#whatsapp">Tanya stok & promo <span>↗</span></a>
+            <a class="text-link" href="#showroom">Explore showroom <span>↓</span></a>
+          </div>
+          <div class="hero-notes">
+            <span><i></i> Respon pantas</span>
+            <span><i></i> Bantu loan & trade-in</span>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal reveal-delay" aria-label="Visual Proton X50">
+          <div class="visual-grid" aria-hidden="true"></div>
+          <div class="visual-orbit orbit-one" aria-hidden="true"></div>
+          <div class="visual-orbit orbit-two" aria-hidden="true"></div>
+          <div class="visual-label label-top"><span>01</span> FIND YOUR DRIVE</div>
+          <div class="visual-label label-bottom"><span>PROTON</span> / MALAYSIA</div>
+          <div class="hero-car car-suv" aria-hidden="true">
+            <div class="car-glow"></div>
+            <div class="car-body">
+              <span class="car-window window-front"></span>
+              <span class="car-window window-back"></span>
+              <span class="car-light light-front"></span>
+              <span class="car-light light-back"></span>
+              <span class="car-door-line"></span>
+            </div>
+            <span class="car-wheel wheel-front"></span>
+            <span class="car-wheel wheel-back"></span>
+            <span class="car-ground"></span>
+          </div>
+          <div class="visual-caption"><strong>THE EVERYDAY ICON</strong><span>Explore the range</span></div>
+        </div>
+
+        <div class="hero-scroll" aria-hidden="true"><span></span> Scroll untuk explore</div>
+      </section>
+
+      <section class="marquee" aria-label="Kelebihan perkhidmatan">
+        <div class="marquee-track">
+          <span>PROTON</span><b>✦</b><span>YOUR NEXT MOVE</span><b>✦</b><span>PROTON</span><b>✦</b><span>YOUR NEXT MOVE</span><b>✦</b>
+          <span>PROTON</span><b>✦</b><span>YOUR NEXT MOVE</span><b>✦</b><span>PROTON</span><b>✦</b><span>YOUR NEXT MOVE</span><b>✦</b>
+        </div>
+      </section>
+
+      <section class="showroom section-shell" id="showroom">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow"><span>01</span> / SHOWROOM</p>
+            <h2>One range.<br /><em>Every kind of life.</em></h2>
+          </div>
+          <p class="section-intro">Browse model semasa dan model legasi Proton. Klik mana-mana model untuk tengok highlight dan terus tanya aku.</p>
+        </div>
+
+        <div class="filter-row reveal" role="group" aria-label="Tapis model Proton">
+          <button class="filter-chip is-active" type="button" data-filter="all">Semua model <span>13</span></button>
+          <button class="filter-chip" type="button" data-filter="current">Semasa <span>8</span></button>
+          <button class="filter-chip" type="button" data-filter="suv">SUV <span>6</span></button>
+          <button class="filter-chip" type="button" data-filter="sedan">Sedan <span>3</span></button>
+          <button class="filter-chip" type="button" data-filter="city">City / Hatch <span>3</span></button>
+          <button class="filter-chip" type="button" data-filter="legacy">Legasi <span>5</span></button>
+        </div>
+
+        <div class="model-grid" data-model-grid></div>
+        <p class="empty-state" data-empty-state hidden>Model tidak ditemui untuk filter ini.</p>
+      </section>
+
+      <section class="three-d-showroom section-shell" id="3d-showroom">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow"><span>02</span> / 3D CONCEPT STUDIO</p>
+            <h2>See the shape.<br /><em>Feel the drive.</em></h2>
+          </div>
+          <p class="section-intro">Explore visual konsep 3D secara percuma. Drag untuk rotate 360°, scroll untuk zoom dan tukar view exterior atau interior.</p>
+        </div>
+
+        <div class="studio-layout reveal">
+          <div class="studio-stage">
+            <div class="studio-stage-head"><span><i></i> LIVE CONCEPT VIEW</span><span data-studio-angle>ANGLE 045°</span></div>
+            <canvas id="car3d-canvas" aria-label="3D concept viewer Proton"></canvas>
+            <div class="studio-hint"><span>↔</span> Drag untuk rotate <span>⌕</span> Scroll untuk zoom</div>
+            <div class="studio-stage-foot"><span>PROTON / CONCEPT VISUAL</span><span data-studio-view-label>EXTERIOR</span></div>
+          </div>
+          <aside class="studio-controls" aria-label="Kawalan 3D showroom">
+            <div class="control-block">
+              <label for="3d-model-select">Pilih model</label>
+              <select id="3d-model-select" data-3d-model-select></select>
+            </div>
+            <div class="control-block">
+              <span class="control-label">View</span>
+              <div class="view-toggle" role="group" aria-label="Pilih view 3D">
+                <button class="view-button is-active" type="button" data-3d-view="exterior">Exterior</button>
+                <button class="view-button" type="button" data-3d-view="interior">Interior</button>
+              </div>
+            </div>
+            <div class="studio-model-name"><p class="eyebrow"><span data-studio-kind>PROTON CURRENT</span> / 3D CONCEPT</p><h3 data-studio-title>Proton X50</h3><p data-studio-description>Smart, sporty SUV untuk city drive.</p></div>
+            <div class="studio-note"><span class="studio-note-icon">✦</span><p>Ini ialah visual konsep procedural percuma, bukan fail 3D rasmi Proton. Sesuai sebagai pengalaman awal sebelum diganti dengan aset berlesen.</p></div>
+            <a class="text-link link-light js-whatsapp" href="#whatsapp" data-studio-whatsapp>Tanya harga & variant <span>↗</span></a>
+          </aside>
+        </div>
+      </section>
+
+      <section class="why-us section-shell" id="why-us">
+        <div class="why-visual reveal">
+          <div class="why-panel-top"><span>02</span><span>THE HUMAN SIDE</span></div>
+          <div class="why-quote">Beli kereta<br /><em>tak semestinya</em><br />serabut.</div>
+          <div class="why-lines" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+          <div class="why-panel-bottom"><span>[NAMA ANDA]</span><span>YOUR PROTON ADVISOR</span></div>
+        </div>
+        <div class="why-copy reveal reveal-delay">
+          <p class="eyebrow"><span>02</span> / WHY BUY WITH ME</p>
+          <h2>From first<br /><em>hello</em> to<br />first drive.</h2>
+          <p>Tak tahu nak mula dari mana? Bagitahu je bajet, lifestyle atau model yang kau tengah tengok. Aku akan pecahkan pilihan dengan bahasa manusia.</p>
+          <div class="benefit-list">
+            <div class="benefit-item"><span class="benefit-number">01</span><div><strong>Compare dengan jelas</strong><p>Variant, feature dan monthly estimate dalam satu view.</p></div></div>
+            <div class="benefit-item"><span class="benefit-number">02</span><div><strong>Loan & trade-in support</strong><p>Bantu susun dokumen dan cari jalan yang paling smooth.</p></div></div>
+            <div class="benefit-item"><span class="benefit-number">03</span><div><strong>Test drive bila ready</strong><p>Tak perlu pressure — drive dulu, baru buat keputusan.</p></div></div>
+          </div>
+          <a class="text-link link-light js-whatsapp" href="#whatsapp">Start a conversation <span>↗</span></a>
+        </div>
+      </section>
+
+      <section class="process section-shell" id="process">
+        <div class="section-heading reveal">
+          <div>
+            <p class="eyebrow"><span>03</span> / THE PROCESS</p>
+            <h2>Three steps.<br /><em>Zero pressure.</em></h2>
+          </div>
+          <p class="section-intro">Kita buat satu-satu. Kau tak perlu jadi expert kereta untuk dapat deal yang kau faham dan selesa.</p>
+        </div>
+        <div class="process-grid">
+          <article class="process-card reveal"><span class="process-index">01</span><span class="process-icon">✦</span><h3>Share your need</h3><p>Bajet, family size, jenis drive atau model yang dah berkenan.</p><span class="process-arrow">↘</span></article>
+          <article class="process-card process-card-featured reveal reveal-delay"><span class="process-index">02</span><span class="process-icon">◌</span><h3>Get your shortlist</h3><p>Aku cadangkan beberapa pilihan yang paling ngam dengan kau.</p><span class="process-arrow">↘</span></article>
+          <article class="process-card reveal reveal-delay-2"><span class="process-index">03</span><span class="process-icon">↗</span><h3>Make the move</h3><p>Test drive, submit loan dan settle sampai kunci di tangan.</p><span class="process-arrow">↘</span></article>
+        </div>
+      </section>
+
+      <section class="final-cta section-shell" id="whatsapp">
+        <div class="cta-glow" aria-hidden="true"></div>
+        <div class="cta-content reveal">
+          <p class="eyebrow eyebrow-dark"><span>04</span> / LET'S TALK</p>
+          <h2>Ready to find<br /><em>your Proton?</em></h2>
+          <p>Hantar mesej ringkas. Aku akan reply dengan pilihan model dan next step yang sesuai untuk kau.</p>
+          <a class="button button-dark js-whatsapp" href="#whatsapp">WhatsApp [Nama Anda] <span>↗</span></a>
+          <small class="cta-note">Biasanya reply dalam masa yang singkat · [Bandar / Negeri Anda]</small>
+        </div>
+        <div class="cta-stamp" aria-hidden="true"><span>PROTON</span><strong>LET'S<br />MOVE</strong><span>TOGETHER</span></div>
+      </section>
+    </main>
+
+    <footer class="site-footer section-shell">
+      <a class="brand" href="#top" aria-label="Kembali ke atas">
+        <span class="brand-mark" aria-hidden="true">P</span>
+        <span class="brand-copy"><strong>PROTON</strong><small>/ [NAMA ANDA]</small></span>
+      </a>
+      <p>© <span data-year></span> [Nama Anda]. Independent Proton Sales Advisor.</p>
+      <div class="footer-links"><a href="#showroom">Showroom</a><a class="js-whatsapp" href="#whatsapp">WhatsApp ↗</a></div>
+    </footer>
+
+    <div class="model-modal" data-modal aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-backdrop" data-modal-close></div>
+      <div class="modal-card">
+        <button class="modal-close" type="button" data-modal-close aria-label="Tutup">×</button>
+        <div class="modal-visual" data-modal-visual></div>
+        <div class="modal-content">
+          <p class="eyebrow"><span data-modal-status>MODEL SEMASA</span> / PROTON</p>
+          <h2 id="modal-title" data-modal-title>Proton X50</h2>
+          <p class="modal-description" data-modal-description></p>
+          <div class="modal-highlights" data-modal-highlights></div>
+          <a class="button button-primary js-whatsapp" data-modal-whatsapp href="#whatsapp">Tanya model ini <span>↗</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" data-toast role="status" aria-live="polite"></div>
+    <script src="script.js"></script>
+  </body>
+</html>
